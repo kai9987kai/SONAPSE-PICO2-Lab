@@ -1,0 +1,27 @@
+name: smoke
+on: [push, pull_request]
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - name: install (CPU torch)
+        run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu torch
+          pip install -r requirements.txt ziglang
+      - name: strict C99 build (gcc, warnings as errors) + UBSan/ASan
+        run: |
+          gcc -std=c99 -O2 -ffp-contract=off -Wall -Wextra -Wpedantic -Werror -o /tmp/p2 runtime/c/*.c
+          gcc -std=c99 -O1 -g -ffp-contract=off -fsanitize=address,undefined -fno-sanitize-recover=all \
+              -o build_asan runtime/c/*.c || true
+      - name: smoke tier (no confirmatory work)
+        env: {PICO2_WORKERS: "2"}
+        run: python reproduce.py --tier smoke
+      - name: tests against the sanitizer build
+        run: |
+          mkdir -p build && cp build_asan build/pico2_cli && PICO2_WORKERS=1 python -m pytest -q tests/test_runtime.py

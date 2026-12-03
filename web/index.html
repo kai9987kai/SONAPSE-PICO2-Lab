@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SONAPSE-PICO2 Lab</title>
+<style>
+:root{--bg:#0e1116;--panel:#161b22;--line:#2a313c;--ink:#e6edf3;--mute:#8b949e;--acc:#58a6ff;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--wall:#3b4452;--res:#e3b341;--agent:#58a6ff;--vis:#1f6feb33}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:12px 18px;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+header h1{font-size:18px;margin:0;letter-spacing:.3px}header .sub{color:var(--mute);font-size:13px}
+main{display:grid;grid-template-columns:290px minmax(300px,1fr) 320px;gap:12px;padding:12px}
+@media(max-width:1100px){main{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px}
+.card h2{font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:var(--mute);margin:0 0 8px}
+label{display:block;font-size:12px;color:var(--mute);margin:8px 0 3px}
+select,input[type=number],input[type=file]{width:100%;background:#0d1117;color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:5px}
+input[type=range]{width:100%}
+button{background:#21262d;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer;font:inherit}
+button:hover{border-color:var(--acc)}button.primary{background:#1f6feb;border-color:#1f6feb}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.chk{display:flex;gap:6px;align-items:center;margin:4px 0;font-size:13px;color:var(--ink)}
+#world{width:100%;max-width:640px;aspect-ratio:1;display:block;margin:0 auto;background:#0b0e13;border-radius:6px;image-rendering:pixelated}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.stat{background:#0d1117;border:1px solid var(--line);border-radius:6px;padding:6px}.stat b{display:block;font-size:16px}.stat span{font-size:11px;color:var(--mute)}
+canvas.mini{background:#0b0e13;border-radius:4px;image-rendering:pixelated}
+.bars div{display:flex;align-items:center;gap:6px;font-size:12px;margin:2px 0}.bars i{display:block;height:10px;background:var(--acc);border-radius:2px}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{border-bottom:1px solid var(--line);padding:4px;text-align:right}td:first-child,th:first-child{text-align:left}
+.note{font-size:12px;color:var(--mute)}.err{color:var(--bad);font-size:12px;white-space:pre-wrap}
+.tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:10px;padding:1px 7px;color:var(--mute)}
+kbd{background:#21262d;border:1px solid var(--line);border-radius:3px;padding:0 4px;font-size:11px}
+.legend span{display:inline-flex;align-items:center;gap:4px;margin-right:10px;font-size:12px;color:var(--mute)}.legend i{width:10px;height:10px;display:inline-block;border-radius:2px}
+</style>
+</head>
+<body>
+<header>
+  <h1>SONAPSE-PICO2 Lab</h1>
+  <span class="sub">Packed-INT4 recurrent agents running in WebAssembly (same C99 source as the native runtime). Everything runs locally.</span>
+</header>
+<main>
+  <section class="card" id="controls">
+    <h2>Environment</h2>
+    <label for="preset">Task</label><select id="preset"></select>
+    <div class="note" id="presetNote"></div>
+    <label for="seed">Seed</label>
+    <div class="row" style="margin-top:0"><input id="seed" type="number" value="1" min="0" style="flex:1"><button id="newSeed" title="random seed">&#x21bb;</button></div>
+    <h2 style="margin-top:14px">Sensors</h2>
+    <label for="corr">Corruption</label><select id="corr"></select>
+    <label for="level">Level: <b id="levelVal">0%</b></label><input id="level" type="range" min="0" max="30" value="0" step="1">
+    <h2 style="margin-top:14px">Agent</h2>
+    <label for="model">Model (.pico2)</label><select id="model"></select>
+    <label for="file">Load custom .pico2</label><input id="file" type="file" accept=".pico2">
+    <div class="err" id="modelErr"></div>
+    <label for="agent">Controller</label>
+    <select id="agent">
+      <option value="net">Neural (PICO2 model)</option>
+      <option value="hybrid">Hybrid (VoteMap filter + model)</option>
+      <option value="expert">Algorithmic MapperExpert</option>
+      <option value="manual">Manual (arrow keys / WASD)</option>
+    </select>
+    <div class="row"><button class="primary" id="play">Play</button><button id="step">Step</button><button id="reset">Reset</button></div>
+    <label for="speed">Speed</label><input id="speed" type="range" min="1" max="60" value="12">
+    <h2 style="margin-top:14px">View</h2>
+    <div class="chk"><input type="checkbox" id="showTruth" checked><label for="showTruth" style="margin:0;color:inherit">Ground-truth map</label></div>
+    <div class="chk"><input type="checkbox" id="showVisited" checked><label for="showVisited" style="margin:0;color:inherit">Visited cells / trajectory</label></div>
+    <div class="chk"><input type="checkbox" id="showBelief"><label for="showBelief" style="margin:0;color:inherit">Decoded belief (diagnostic head)</label></div>
+    <div class="note" id="beliefNote"></div>
+  </section>
+
+  <section class="card">
+    <canvas id="world" width="640" height="640"></canvas>
+    <div class="legend" style="margin-top:6px"><span><i style="background:var(--wall)"></i>wall</span><span><i style="background:var(--res)"></i>resource</span><span><i style="background:var(--agent)"></i>agent</span><span><i style="background:#1f6feb55"></i>visited</span><span><i style="border:1px solid #fff"></i>5×5 sensor</span></div>
+    <div class="stats">
+      <div class="stat"><b id="sStep">0</b><span>step</span></div>
+      <div class="stat"><b id="sColl">0/0</b><span>collected</span></div>
+      <div class="stat"><b id="sBump">0</b><span>collisions</span></div>
+      <div class="stat"><b id="sCov">0%</b><span>coverage</span></div>
+      <div class="stat"><b id="sLat">–</b><span>WASM step (µs, mean)</span></div>
+      <div class="stat"><b id="sP95">–</b><span>p95 µs</span></div>
+      <div class="stat"><b id="sGate">–</b><span>filter gate</span></div>
+      <div class="stat"><b id="sRes">–</b><span>episode</span></div>
+    </div>
+    <div class="card" style="margin-top:10px">
+      <h2>Compare agents (same seeds, current task &amp; corruption)</h2>
+      <div class="row" style="margin-top:0;align-items:center">
+        <label for="nEps" style="margin:0">Episodes</label><input id="nEps" type="number" value="100" min="10" max="2000" style="width:90px">
+        <button id="runCmp" class="primary">Run comparison</button><button id="dlReport">Download report (JSON)</button>
+      </div>
+      <div id="cmpOut" class="note" style="margin-top:8px">Runs every selected agent on identical layouts and corruption streams. Browser seeds differ from the Python benchmark splits; see the repository reports for the scientific results.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="card"><h2>Observation (raw → agent input)</h2>
+      <div class="row" style="margin-top:0"><canvas class="mini" id="obsRaw" width="100" height="100"></canvas><canvas class="mini" id="obsFilt" width="100" height="100"></canvas></div>
+      <div class="note">Left: what the sensors report. Right: what the policy receives (VoteMap output in hybrid mode).</div>
+    </div>
+    <div class="card" style="margin-top:12px"><h2>Policy</h2><div class="bars" id="bars"></div></div>
+    <div class="card" style="margin-top:12px"><h2>Recurrent state h<sub>t</sub></h2><canvas class="mini" id="hid" width="288" height="72" style="width:100%"></canvas>
+      <div class="note" id="hidNote"></div></div>
+    <div class="card" style="margin-top:12px"><h2>Deployment footprint (measured)</h2><table id="sizes"></table>
+      <div class="note">Sizes are the bytes actually fetched/loaded by this page. Linear memory is the WASM instance's reserved memory, not browser RSS.</div></div>
+  </section>
+</main>
+<script src="../runtime/wasm/pico2_loader.js"></script>
+<script src="env.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

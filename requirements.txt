@@ -1,0 +1,5 @@
+# Training / evaluation only. Standalone inference (C99 / WASM) needs none of these.
+numpy>=2.0
+scipy>=1.11
+torch>=2.2
+pytest>=8

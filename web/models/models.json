@@ -1,0 +1,13 @@
+{
+ "default": "pico1_ref",
+ "models": [
+  {
+   "id": "pico1_ref",
+   "label": "PICO1 reference GRU-256 INT4 (converted)",
+   "file": "pico1_gru256_int4.pico2",
+   "bytes": 129584,
+   "sha256": "2c6927c122b82f52d96f1b8443910f1d730621aeddce1a8ef0c498176571d114",
+   "diagnostic": false
+  }
+ ]
+}

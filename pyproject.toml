@@ -1,0 +1,14 @@
+[project]
+name = "sonapse-pico2"
+version = "0.1.0"
+description = "Compact belief-state recurrent agents with a packed-INT4 C99/WebAssembly runtime"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = ["numpy>=2.0", "scipy>=1.11"]
+[project.optional-dependencies]
+train = ["torch>=2.2"]
+test = ["pytest>=8"]
+[tool.setuptools.packages.find]
+include = ["pico2*"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]

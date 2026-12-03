@@ -1,0 +1,200 @@
+{
+ "experiment": "P2-001",
+ "split": "test",
+ "definition": "episode success (all resources collected)",
+ "results": {
+  "test_clean/pico1": {
+   "n": 1000,
+   "success": 0.807,
+   "ci95": [
+    0.7813833836331806,
+    0.8302669866197633
+   ],
+   "wins": 807,
+   "collected_frac": 0.9408,
+   "bumps_per_ep": 0.799,
+   "steps_mean": 42.772,
+   "steps_per_resource": 9.092687074829932,
+   "onpolicy_action_agreement": null,
+   "historical": 0.807,
+   "delta_vs_historical_pp": 0.0
+  },
+  "test_clean/expert": {
+   "n": 1000,
+   "success": 0.943,
+   "ci95": [
+    0.9268629321988295,
+    0.9557465597296855
+   ],
+   "wins": 943,
+   "collected_frac": 0.9882000000000001,
+   "bumps_per_ep": 0.0,
+   "steps_mean": 39.843,
+   "steps_per_resource": 8.063752276867032,
+   "onpolicy_action_agreement": null,
+   "historical": 0.943,
+   "delta_vs_historical_pp": 0.0
+  },
+  "test_clean/oracle": {
+   "n": 1000,
+   "success": 1.0,
+   "ci95": [
+    0.9961732414543059,
+    1.0
+   ],
+   "wins": 1000,
+   "collected_frac": 1.0,
+   "bumps_per_ep": 0.0,
+   "steps_mean": 26.921,
+   "steps_per_resource": 5.3842,
+   "onpolicy_action_agreement": null,
+   "historical": 1.0,
+   "delta_vs_historical_pp": 0.0
+  },
+  "noise5/pico1": {
+   "n": 500,
+   "success": 0.098,
+   "ci95": [
+    0.0749239187051517,
+    0.12720605112190383
+   ],
+   "wins": 49,
+   "collected_frac": 0.5644000000000001,
+   "bumps_per_ep": 1.532,
+   "steps_mean": 58.504,
+   "steps_per_resource": 20.731396172927003,
+   "onpolicy_action_agreement": null,
+   "historical": 0.092,
+   "delta_vs_historical_pp": 0.6
+  },
+  "noise5/expert": {
+   "n": 500,
+   "success": 0.162,
+   "ci95": [
+    0.13230178817593125,
+    0.19685226605676726
+   ],
+   "wins": 81,
+   "collected_frac": 0.6656,
+   "bumps_per_ep": 0.56,
+   "steps_mean": 57.736,
+   "steps_per_resource": 17.348557692307693,
+   "onpolicy_action_agreement": null,
+   "historical": 0.178,
+   "delta_vs_historical_pp": -1.6
+  },
+  "noise5/oracle": {
+   "n": 500,
+   "success": 1.0,
+   "ci95": [
+    0.9923756594190853,
+    1.0000000000000002
+   ],
+   "wins": 500,
+   "collected_frac": 1.0,
+   "bumps_per_ep": 0.0,
+   "steps_mean": 27.05,
+   "steps_per_resource": 5.41,
+   "onpolicy_action_agreement": null,
+   "historical": 1.0,
+   "delta_vs_historical_pp": 0.0
+  },
+  "big15/pico1": {
+   "n": 500,
+   "success": 0.788,
+   "ci95": [
+    0.7500478838671217,
+    0.8215604959582715
+   ],
+   "wins": 394,
+   "collected_frac": 0.945,
+   "bumps_per_ep": 1.096,
+   "steps_mean": 63.99,
+   "steps_per_resource": 11.285714285714286,
+   "onpolicy_action_agreement": null,
+   "historical": 0.794,
+   "delta_vs_historical_pp": -0.6
+  },
+  "big15/expert": {
+   "n": 500,
+   "success": 0.986,
+   "ci95": [
+    0.9713869307089691,
+    0.9932022102463818
+   ],
+   "wins": 493,
+   "collected_frac": 0.9976666666666667,
+   "bumps_per_ep": 0.0,
+   "steps_mean": 55.538,
+   "steps_per_resource": 9.27798195790177,
+   "onpolicy_action_agreement": null,
+   "historical": 0.986,
+   "delta_vs_historical_pp": 0.0
+  },
+  "big15/oracle": {
+   "n": 500,
+   "success": 1.0,
+   "ci95": [
+    0.9923756594190853,
+    1.0000000000000002
+   ],
+   "wins": 500,
+   "collected_frac": 1.0,
+   "bumps_per_ep": 0.0,
+   "steps_mean": 35.61,
+   "steps_per_resource": 5.935,
+   "onpolicy_action_agreement": null,
+   "historical": 1.0,
+   "delta_vs_historical_pp": 0.0
+  },
+  "dense/pico1": {
+   "n": 500,
+   "success": 0.592,
+   "ci95": [
+    0.5483795119388598,
+    0.6342176093942519
+   ],
+   "wins": 296,
+   "collected_frac": 0.858,
+   "bumps_per_ep": 2.204,
+   "steps_mean": 47.464,
+   "steps_per_resource": 11.063869463869464,
+   "onpolicy_action_agreement": null,
+   "historical": 0.612,
+   "delta_vs_historical_pp": -2.0
+  },
+  "dense/expert": {
+   "n": 500,
+   "success": 0.89,
+   "ci95": [
+    0.8595444293324002,
+    0.9145085850144863
+   ],
+   "wins": 445,
+   "collected_frac": 0.9772000000000001,
+   "bumps_per_ep": 0.0,
+   "steps_mean": 41.844,
+   "steps_per_resource": 8.564060581252559,
+   "onpolicy_action_agreement": null,
+   "historical": 0.892,
+   "delta_vs_historical_pp": -0.2
+  },
+  "dense/oracle": {
+   "n": 500,
+   "success": 1.0,
+   "ci95": [
+    0.9923756594190853,
+    1.0000000000000002
+   ],
+   "wins": 500,
+   "collected_frac": 1.0,
+   "bumps_per_ep": 0.0,
+   "steps_mean": 29.316,
+   "steps_per_resource": 5.8632,
+   "onpolicy_action_agreement": null,
+   "historical": 1.0,
+   "delta_vs_historical_pp": 0.0
+  }
+ },
+ "wall_seconds": 66.5
+}
