@@ -1,13 +1,50 @@
 {
- "default": "pico1_ref",
+ "default": "hybrid",
  "models": [
+  {
+   "id": "neural",
+   "label": "PICO2 neural (C_noise, GRU-64 INT4)",
+   "file": "pico2_neural_C_noise_h64_int4.pico2",
+   "bytes": 14300,
+   "sha256": "40c41d1d84106511353b874b840d7444f8ef917c486c6e14eb52eab3a2641f24",
+   "diagnostic": false,
+   "hybrid": false
+  },
+  {
+   "id": "neural_diag",
+   "label": "PICO2 neural + diagnostic belief heads",
+   "file": "pico2_neural_C_noise_h64_int4_diag.pico2",
+   "bytes": 14296,
+   "sha256": "26f46c011bc6cd84206f05b73802f5f2494346a7ef71b06148708e0ebba1a72c",
+   "diagnostic": true,
+   "hybrid": false
+  },
+  {
+   "id": "hybrid",
+   "label": "PICO2 hybrid (B_belief, GRU-64 INT4)",
+   "file": "pico2_hybrid_B_belief_h64_int4.pico2",
+   "bytes": 14300,
+   "sha256": "cb2a37a71027c82066b18463ef2c9da7f71ebaed85c5a1ddc0515da7f89cf5d6",
+   "diagnostic": false,
+   "hybrid": true
+  },
+  {
+   "id": "hybrid_diag",
+   "label": "PICO2 hybrid + diagnostic belief heads",
+   "file": "pico2_hybrid_B_belief_h64_int4_diag.pico2",
+   "bytes": 30144,
+   "sha256": "b53e7efec7dfc31a270c76da58fceef6541f83102ee7c59d0bfc563961d4b1a2",
+   "diagnostic": true,
+   "hybrid": false
+  },
   {
    "id": "pico1_ref",
    "label": "PICO1 reference GRU-256 INT4 (converted)",
    "file": "pico1_gru256_int4.pico2",
    "bytes": 129584,
    "sha256": "2c6927c122b82f52d96f1b8443910f1d730621aeddce1a8ef0c498176571d114",
-   "diagnostic": false
+   "diagnostic": false,
+   "hybrid": false
   }
  ]
 }

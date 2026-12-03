@@ -1,8 +1,9 @@
 """P2-014 (exploratory pilot): delayed-cue memory, connectome-style vs conventional recurrent cells.
 
-Task (partially observable): at t=0 one of K=4 cues is shown (one-hot, channel block 0).  For `delay` steps the
-agent sees distractors: random binary noise (8 bits) plus *distractor cue flashes* in a separate channel block
-(same one-hot code space, w.p. 0.2 per step) that must be ignored.  At the final step a "decide" bit is set and the
+Task v2 (see `batch`): at t=0 one of K=4 cues is shown with a marker bit.  For `delay` steps the agent sees
+distractor cues in the SAME channel (w.p. 0.3 per step, no marker) plus 8 random noise bits, and must ignore them.
+(v1 put distractors in a separate channel; a plain GRU scored 100% at every delay up to 480 on seed 0 — a ceiling,
+archived in evidence/p2_014_v1_easy_ceiling.json.)  At the final step a "decide" bit is set and the
 agent must output the original cue.  Success = correct decision.  Chance = 25%.
 
 Arms (parameter-matched to ~4.6-5.2k recurrent+head params):
@@ -12,7 +13,7 @@ Arms (parameter-matched to ~4.6-5.2k recurrent+head params):
   mtgru    multi-timescale GRU: per-unit fixed leak bank alpha in [1, 1/64]: h' = (1-alpha) h + alpha GRU(x, h)
   conn     block-sparse "connectome" GRU: 4 regions, w_hh masked to chain + feedback + self blocks (vectorised)
   latch    explicit finite memory (algorithmic): stores the t=0 observation (16 bits of state); upper reference
-Training: mixed delays sampled from {10..120}; test at delays 10, 30, 60, 120, 240, 480 (240/480 = extrapolation).
+Training (v3): delay ~ U(2, cap), cap ramping 5 -> 120 over the first 60% of 2,500 steps; test at delays 10, 30, 60, 120, 240, 480 (240/480 = extrapolation).
 Seeds: 3 per arm (pilot; seed count for confirmation to be set from pilot variance).
 """
 import json
@@ -28,20 +29,24 @@ import torch.nn.functional as F
 
 ROOT = Path(__file__).resolve().parents[1]
 K, NOISE = 4, 8
-D = 2 * K + NOISE + 1
+D = K + 1 + NOISE + 1
 DELAYS = [10, 30, 60, 120, 240, 480]
 
 
 def batch(n, delay, g):
+    """v2 (hard): distractor cues appear in the SAME one-hot channel as the true cue (w.p. 0.3 per step); only a
+    marker bit at t=0 identifies the true cue, so the cell must gate-in once and ignore identical later inputs.
+    Plus 8 random noise bits.  Layout: [cue one-hot K | marker | noise NOISE | decide]."""
     T = delay + 2
     x = torch.zeros(n, T, D)
     cue = torch.randint(0, K, (n,), generator=g)
-    x[torch.arange(n), 0, cue] = 1
-    x[:, 1:, 2 * K:2 * K + NOISE] = (torch.rand(n, T - 1, NOISE, generator=g) < 0.5).float()
-    flash = torch.rand(n, T, generator=g) < 0.2
+    flash = torch.rand(n, T, generator=g) < 0.3
     fc = torch.randint(0, K, (n, T), generator=g)
-    x[:, :, K:2 * K] = F.one_hot(fc, K).float() * flash[..., None]
-    x[:, 0, K:2 * K] = 0
+    x[:, :, :K] = F.one_hot(fc, K).float() * flash[..., None]
+    x[:, 0, :K] = F.one_hot(cue, K).float()
+    x[:, 0, K] = 1
+    x[:, -1, :K] = 0
+    x[:, :, K + 1:K + 1 + NOISE] = (torch.rand(n, T, NOISE, generator=g) < 0.5).float()
     x[:, -1, -1] = 1
     return x, cue
 
@@ -137,14 +142,16 @@ class Model(nn.Module):
 HID = {"gru": 32, "lstm": 27, "mtgru": 32, "conn": 40, "ssm": 56}
 
 
-def train_eval(kind, seed, steps=1500, n_test=1000):
+def train_eval(kind, seed, steps=2500, n_test=1000):
     torch.manual_seed(seed)
     g = torch.Generator().manual_seed(seed)
     m = Model(kind, HID[kind])
     opt = torch.optim.Adam(m.parameters(), lr=3e-3)
     t0 = time.time()
     for it in range(steps):
-        d = int(torch.randint(10, 121, (1,), generator=g))
+        # v3 delay curriculum (identical for every cell): cap ramps 5 -> 120 over the first 60% of steps
+        cap = int(5 + (120 - 5) * min(1.0, it / (0.6 * steps)))
+        d = int(torch.randint(2, cap + 1, (1,), generator=g))
         x, y = batch(64, d, g)
         loss = F.cross_entropy(m(x), y)
         opt.zero_grad()

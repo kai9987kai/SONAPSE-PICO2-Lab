@@ -30,7 +30,14 @@ def main():
         shutil.copyfile(src, dst)
         b = dst.read_bytes()
         entries.append({"id": it["id"], "label": it["label"], "file": src.name, "bytes": len(b),
-                        "sha256": hashlib.sha256(b).hexdigest(), "diagnostic": bool(it.get("diagnostic"))})
+                        "sha256": hashlib.sha256(b).hexdigest(), "diagnostic": bool(it.get("diagnostic")),
+                        "hybrid": bool(it.get("hybrid"))})
+    # Stable names for web/minimal.html: pico2_deploy.pico2 (neural finalist), pico2_hybrid.pico2 (hybrid finalist,
+    # use with ?model=models/pico2_hybrid.pico2&filter=1).
+    for it in items:
+        alias = {"neural": "pico2_deploy.pico2", "hybrid": "pico2_hybrid.pico2"}.get(it["id"])
+        if alias and (ROOT / it["path"]).exists():
+            shutil.copyfile(ROOT / it["path"], WEB / alias)
     default = sys.argv[sys.argv.index("--default") + 1] if "--default" in sys.argv else (entries[0]["id"] if entries else None)
     (WEB / "models.json").write_text(json.dumps({"default": default, "models": entries}, indent=1))
     print(json.dumps(entries, indent=1))

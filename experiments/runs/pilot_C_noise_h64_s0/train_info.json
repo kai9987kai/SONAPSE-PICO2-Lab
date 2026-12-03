@@ -1,0 +1,143 @@
+{
+ "cfg": {
+  "name": "C_noise",
+  "seed": 0,
+  "hidden": 64,
+  "enc": 0,
+  "cell": "gru",
+  "aux": {
+   "occ": 0.0,
+   "res": 0.0,
+   "vis": 0.0,
+   "fr": 0.0,
+   "pred": 0.0
+  },
+  "cons": 0.0,
+  "noise": {
+   "schedule": "curriculum",
+   "pmax": 0.15,
+   "mech": "mixed",
+   "clean_frac": 0.25
+  },
+  "qat_bits": 4,
+  "n_expert": 6000,
+  "dagger_rounds": 3,
+  "dagger_eps": 2500,
+  "dagger_beta": [
+   0.5,
+   0.25,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "epochs0": 12,
+  "epochs_round": 5,
+  "epochs_qat": 5,
+  "lr": 0.003,
+  "batch": 128,
+  "threads": 4
+ },
+ "cfg_hash": "04c6b819ad79",
+ "train_seconds": 270.3,
+ "n_train_episodes": 13500,
+ "deploy_params": 23492,
+ "log": [
+  {
+   "action": 0.97457
+  },
+  {
+   "action": 0.50167
+  },
+  {
+   "action": 0.37214
+  },
+  {
+   "action": 0.33568
+  },
+  {
+   "action": 0.31578
+  },
+  {
+   "action": 0.3025
+  },
+  {
+   "action": 0.32584
+  },
+  {
+   "action": 0.34262
+  },
+  {
+   "action": 0.3385
+  },
+  {
+   "action": 0.33281
+  },
+  {
+   "action": 0.32929
+  },
+  {
+   "action": 0.32808
+  },
+  {
+   "action": 0.42355
+  },
+  {
+   "action": 0.44682
+  },
+  {
+   "action": 0.43337
+  },
+  {
+   "action": 0.42786
+  },
+  {
+   "action": 0.42514
+  },
+  {
+   "action": 0.51134
+  },
+  {
+   "action": 0.49915
+  },
+  {
+   "action": 0.52392
+  },
+  {
+   "action": 0.52463
+  },
+  {
+   "action": 0.52183
+  },
+  {
+   "action": 0.61287
+  },
+  {
+   "action": 0.5965
+  },
+  {
+   "action": 0.58921
+  },
+  {
+   "action": 0.59727
+  },
+  {
+   "action": 0.61155
+  },
+  {
+   "action": 0.61183
+  },
+  {
+   "action": 0.60798
+  },
+  {
+   "action": 0.60883
+  },
+  {
+   "action": 0.60572
+  },
+  {
+   "action": 0.604
+  }
+ ]
+}

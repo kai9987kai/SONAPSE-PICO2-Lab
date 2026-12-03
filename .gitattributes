@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.pico binary
+*.pico2 binary
+*.wasm binary
+*.npz binary
+*.pt binary

@@ -1,1 +1,6 @@
 A_base rc=0 ['A_base h64 s0: clean 0.716 flip05 0.102 flip05+vm 0.610 acc 0.911/0.567 train 324.9s']
+B_belief rc=0 ['B_belief h64 s0: clean 0.742 flip05 0.188 flip05+vm 0.640 acc 0.907/0.609 train 690.3s']
+C_noise rc=0 ['C_noise h64 s0: clean 0.744 flip05 0.344 flip05+vm 0.624 acc 0.901/0.750 train 270.3s']
+D_belief_noise rc=0 ['D_belief_noise h64 s0: clean 0.676 flip05 0.378 flip05+vm 0.554 acc 0.895/0.758 train 521.9s']
+E_belief_noise_cons rc=0 ['E_belief_noise_cons h64 s0: clean 0.622 flip05 0.350 flip05+vm 0.482 acc 0.889/0.772 train 548.5s']
+M_noqat rc=0 ['M_noqat h64 s0: clean 0.662 flip05 0.348 flip05+vm 0.542 acc 0.893/0.754 train 316.8s']

@@ -1,0 +1,247 @@
+{
+ "runtime": {
+  "pico2.wasm": 9848,
+  "pico2_loader.js": 3562,
+  "minimal.html (inline loader)": 2508,
+  "native_cli_bytes": 220672,
+  "c_sources_bytes": 28385
+ },
+ "models": {
+  "neural": {
+   "file": "pico2_neural_C_noise_h64_int4.pico2",
+   "bytes": 14300,
+   "diag_bytes": 14296,
+   "parity": {
+    "file": "C:\\Users\\kai99\\Desktop\\New folder (23)\\SONAPSE-PICO2\\models\\pico2_neural_C_noise_h64_int4.pico2",
+    "python_reader": "ok",
+    "header": {
+     "version": "1.0",
+     "arch": 1,
+     "flags": 0,
+     "obs_dim": 55,
+     "act_dim": 4,
+     "hidden": 64,
+     "enc_dim": 0,
+     "n_tensors": 6,
+     "file_bytes": 14300,
+     "meta_bytes": 157,
+     "payload_bytes": 13880
+    },
+    "c_loader": "ok",
+    "c_parity": {
+     "steps": 1074,
+     "max_abs_logit_diff": 1.0132789611816406e-06,
+     "action_agreement": 1.0,
+     "tolerance": 0.0001,
+     "pass": true
+    },
+    "c_parity_votemap": {
+     "steps": 1074,
+     "max_abs_logit_diff": 9.5367431640625e-07,
+     "action_agreement": 1.0,
+     "tolerance": 0.0001,
+     "filter_mismatch_values": 0,
+     "pass": true
+    },
+    "wasm_parity": {
+     "steps": 1074,
+     "native_vs_wasm_bitwise_equal": true,
+     "max_abs_diff_native_wasm": 0.0,
+     "wasm_vs_python_max_abs_logit_diff": 1.0132789611816406e-06,
+     "wasm_vs_python_action_agreement": 1.0
+    },
+    "valid": true
+   },
+   "bench": {
+    "steps": 20000,
+    "mean_ns": 14048.2,
+    "median_ns": 14000.0,
+    "p95_ns": 14100.0,
+    "p99_ns": 15300.0,
+    "checksum": 35839
+   },
+   "c_info": {
+    "file_bytes": 14300,
+    "obs_dim": 55,
+    "act_dim": 4,
+    "hidden": 64,
+    "enc_dim": 0,
+    "flags": 0,
+    "state_bytes": 1792,
+    "persistent_state_bytes": 256,
+    "model_struct_bytes": 1256,
+    "votemap_bytes": 292,
+    "tensors": [
+     {
+      "id": 3,
+      "dtype": "i4",
+      "rows": 192,
+      "cols": 55
+     },
+     {
+      "id": 4,
+      "dtype": "i4",
+      "rows": 192,
+      "cols": 64
+     },
+     {
+      "id": 5,
+      "dtype": "f32",
+      "rows": 1,
+      "cols": 192
+     },
+     {
+      "id": 6,
+      "dtype": "f32",
+      "rows": 1,
+      "cols": 192
+     },
+     {
+      "id": 7,
+      "dtype": "i4",
+      "rows": 4,
+      "cols": 64
+     },
+     {
+      "id": 8,
+      "dtype": "f32",
+      "rows": 1,
+      "cols": 4
+     }
+    ]
+   }
+  },
+  "hybrid": {
+   "file": "pico2_hybrid_B_belief_h64_int4.pico2",
+   "bytes": 14300,
+   "diag_bytes": 30144,
+   "parity": {
+    "file": "C:\\Users\\kai99\\Desktop\\New folder (23)\\SONAPSE-PICO2\\models\\pico2_hybrid_B_belief_h64_int4.pico2",
+    "python_reader": "ok",
+    "header": {
+     "version": "1.0",
+     "arch": 1,
+     "flags": 0,
+     "obs_dim": 55,
+     "act_dim": 4,
+     "hidden": 64,
+     "enc_dim": 0,
+     "n_tensors": 6,
+     "file_bytes": 14300,
+     "meta_bytes": 158,
+     "payload_bytes": 13880
+    },
+    "c_loader": "ok",
+    "c_parity": {
+     "steps": 1074,
+     "max_abs_logit_diff": 1.9073486328125e-06,
+     "action_agreement": 1.0,
+     "tolerance": 0.0001,
+     "pass": true
+    },
+    "c_parity_votemap": {
+     "steps": 1074,
+     "max_abs_logit_diff": 1.9073486328125e-06,
+     "action_agreement": 1.0,
+     "tolerance": 0.0001,
+     "filter_mismatch_values": 0,
+     "pass": true
+    },
+    "wasm_parity": {
+     "steps": 1074,
+     "native_vs_wasm_bitwise_equal": true,
+     "max_abs_diff_native_wasm": 0.0,
+     "wasm_vs_python_max_abs_logit_diff": 1.9073486328125e-06,
+     "wasm_vs_python_action_agreement": 1.0
+    },
+    "valid": true
+   },
+   "bench": {
+    "steps": 20000,
+    "mean_ns": 14086.7,
+    "median_ns": 14000.0,
+    "p95_ns": 14100.0,
+    "p99_ns": 15700.0,
+    "checksum": 21831
+   },
+   "bench_votemap": {
+    "steps": 20000,
+    "mean_ns": 14158.5,
+    "median_ns": 14100.0,
+    "p95_ns": 14200.0,
+    "p99_ns": 14400.0,
+    "checksum": 34981
+   },
+   "c_info": {
+    "file_bytes": 14300,
+    "obs_dim": 55,
+    "act_dim": 4,
+    "hidden": 64,
+    "enc_dim": 0,
+    "flags": 0,
+    "state_bytes": 1792,
+    "persistent_state_bytes": 256,
+    "model_struct_bytes": 1256,
+    "votemap_bytes": 292,
+    "tensors": [
+     {
+      "id": 3,
+      "dtype": "i4",
+      "rows": 192,
+      "cols": 55
+     },
+     {
+      "id": 4,
+      "dtype": "i4",
+      "rows": 192,
+      "cols": 64
+     },
+     {
+      "id": 5,
+      "dtype": "f32",
+      "rows": 1,
+      "cols": 192
+     },
+     {
+      "id": 6,
+      "dtype": "f32",
+      "rows": 1,
+      "cols": 192
+     },
+     {
+      "id": 7,
+      "dtype": "i4",
+      "rows": 4,
+      "cols": 64
+     },
+     {
+      "id": 8,
+      "dtype": "f32",
+      "rows": 1,
+      "cols": 4
+     }
+    ]
+   }
+  }
+ },
+ "minimal_browser_distribution_neural": {
+  "files": [
+   "pico2.wasm",
+   "pico2_neural_C_noise_h64_int4.pico2",
+   "minimal.html"
+  ],
+  "bytes": 26656
+ },
+ "minimal_browser_distribution_hybrid": {
+  "files": [
+   "pico2.wasm",
+   "pico2_hybrid_B_belief_h64_int4.pico2",
+   "minimal.html"
+  ],
+  "bytes": 26656
+ },
+ "host": {
+  "cpu": "ARMv8 (64-bit) Family 8 Model 1 Revision 201, Qualcomm Technologies Inc",
+  "os": "nt"
+ }
+}

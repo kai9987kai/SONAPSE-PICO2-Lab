@@ -1,0 +1,2 @@
+C_noise:16 rc=0 ['C_noise h16 s0: clean 0.506 flip05 0.236 flip05+vm 0.392 acc 0.852/0.712 train 145.0s']
+C_noise:32 rc=0 ['C_noise h32 s0: clean 0.628 flip05 0.230 flip05+vm 0.510 acc 0.877/0.718 train 143.5s']

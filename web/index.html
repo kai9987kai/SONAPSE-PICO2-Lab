@@ -104,5 +104,6 @@ kbd{background:#21262d;border:1px solid var(--line);border-radius:3px;padding:0 
 <script src="../runtime/wasm/pico2_loader.js"></script>
 <script src="env.js"></script>
 <script src="app.js"></script>
+<script>if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});</script>
 </body>
 </html>

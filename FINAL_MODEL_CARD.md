@@ -1,0 +1,22 @@
+---
+license: mit
+tags: [reinforcement-learning, gru, int4, quantization, wasm, tiny-models, pico2]
+---
+# SONAPSE-PICO2 finalists (pilot, v0.1)
+
+Tiny GRU-64 policies (INT4 per-row quantised, 14,300 bytes each) for a 13x13 resource-collection grid world with a
+5x5 binary egocentric view. Format: `.pico2` (spec in `docs/PICO2_FORMAT_SPEC.md`), runtime: zero-dependency C99 / WASM.
+
+| file | role | val success clean / 5% flip / 5% flip + VoteMap |
+|---|---|---|
+| pico2_neural_C_noise_h64_int4.pico2 | neural finalist (noise-curriculum DAgger) | 74.4% / 34.4% / 62.4% |
+| pico2_hybrid_B_belief_h64_int4.pico2 | hybrid finalist (belief heads; use with VoteMap filter) | 74.2% / 18.8% / 64.0% |
+| *_diag.pico2 | same + diagnostic belief heads (visualisation only) | - |
+
+## Limitations (read this)
+* Validation split, **one training seed**, n=500 episodes per cell (Wilson half-width ~4 pp). No PICO2 model has been evaluated on the locked test split.
+* The hybrid number depends on the 292-byte VoteMap filter (assumes a static world); neural and hybrid are different systems.
+* One synthetic task. Not evidence of general intelligence or anything beyond this benchmark.
+* Neural robustness at 10% flip noise is still poor (~17% success).
+
+Code, tests, protocol and negative results: https://github.com/kai9987kai/SONAPSE-PICO2-Lab

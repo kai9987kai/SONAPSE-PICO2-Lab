@@ -47,3 +47,12 @@ neural finalist vs PICO1 clean (non-inferiority margin 3 pp); hybrid finalist vs
 Record every deviation here with date and reason.
 * 2026-12-03: first launch of the pilot queue crashed (process cascade caused by `experiments/queue.py` shadowing
   the stdlib `queue` module). No results were produced or inspected from it; the script was renamed and rerun.
+* 2026-12-03: P2-014 v1 (distractor cues in a separate channel) reached ceiling — dense GRU 100% at every delay
+  10–480 on seed 0 — so it could not discriminate architectures. Archived as `evidence/p2_014_v1_easy_ceiling.json`;
+  the pilot was stopped and replaced by v2 (distractors share the cue channel; a t=0 marker identifies the cue).
+  Parameter counts changed with the input width (GRU 4,740; LSTM 4,756; MT-GRU 4,740; block-sparse 5,084;
+  diagonal SSM 4,316 — within −9 % / +7 % of the GRU).
+* 2026-12-03: P2-014 v2 without a curriculum stayed at chance for dense GRU (23.5–27.5%) and LSTM (24.5–26.7%) on
+  seed 0 after 1,500 steps — no arm could learn the task, so it could not discriminate either. Archived as
+  `evidence/p2_014_v2_nocurriculum_chance.json`. v3 adds a delay curriculum and 2,500 steps, applied identically to
+  every cell. Task difficulty was calibrated on the GRU/LSTM baselines only; no experimental cell was inspected.

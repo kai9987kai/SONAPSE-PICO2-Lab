@@ -1,0 +1,10 @@
+[
+ {"mechanism_id":"pico2-noise-curriculum-dagger","name":"Noise-curriculum DAgger with clean-expert labels (GRU-64 INT4)","evidence":"val pilot, 1 seed: 5% flip 10.2% -> 34.4% (A->C), clean unchanged","status":"promising"},
+ {"mechanism_id":"pico2-aux-belief-heads","name":"Auxiliary belief heads (occ/res/vis/frontier/pred)","evidence":"helps without noise training (5% flip +8.6pp, 1 seed); no gain with noise training (-1.7pp selection)","status":"inconclusive"},
+ {"mechanism_id":"pico2-consistency-loss","name":"Clean/corrupted representation+policy consistency","evidence":"val pilot, 1 seed: -5.4pp clean, -2.8pp 5% flip vs D","status":"negative"},
+ {"mechanism_id":"pico2-votemap-filter","name":"VoteMap 292 B explicit belief filter","evidence":"5% flip: +28 to +51pp over clean-trained neural; smaller for noise-trained","status":"promising"},
+ {"mechanism_id":"pico2-int4-qat","name":"INT4 QAT vs INT4 PTQ","evidence":"+7.4pp clean over PTQ4 (1 seed, Holm p=0.045)","status":"promising"},
+ {"mechanism_id":"pico2-connectome-memory","name":"Block-sparse / multi-timescale GRU delayed-cue memory","evidence":"tie with GRU/LSTM at 100% (3 seeds); H7 untestable at this scale","status":"inconclusive"},
+ {"mechanism_id":"pico2-diag-ssm","name":"Diagonal linear SSM recurrence","evidence":"decays to chance by delay 480 (3 seeds)","status":"negative"},
+ {"mechanism_id":"pico2-c-runtime-wasm","name":"Zero-dependency C99 INT4 runtime, bit-identical native/WASM","evidence":"1074-step parity, max |dlogit| 1e-6, 100% actions, native==WASM bitwise","status":"confirmed"}
+]

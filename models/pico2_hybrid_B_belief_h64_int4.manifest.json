@@ -1,0 +1,61 @@
+{
+ "role": "hybrid",
+ "selection_rule": "research/PROTOCOL.md (pre-registered)",
+ "selection_score_val": 0.6910000000000001,
+ "run": "pilot_B_belief_h64_s0",
+ "arm": "B_belief",
+ "cfg_hash": "93d609f8dd7b",
+ "deploy": {
+  "path": "C:\\Users\\kai99\\Desktop\\New folder (23)\\SONAPSE-PICO2\\models\\pico2_hybrid_B_belief_h64_int4.pico2",
+  "bytes": 14300,
+  "sha256": "cb2a37a71027c82066b18463ef2c9da7f71ebaed85c5a1ddc0515da7f89cf5d6"
+ },
+ "diagnostic": {
+  "path": "C:\\Users\\kai99\\Desktop\\New folder (23)\\SONAPSE-PICO2\\models\\pico2_hybrid_B_belief_h64_int4_diag.pico2",
+  "bytes": 30144,
+  "sha256": "b53e7efec7dfc31a270c76da58fceef6541f83102ee7c59d0bfc563961d4b1a2"
+ },
+ "requires_votemap": true,
+ "validation_split_results": {
+  "clean": 0.742,
+  "flip05": 0.188,
+  "flip10": 0.062,
+  "clean+votemap": 0.742,
+  "flip05+votemap": 0.64,
+  "flip10+votemap": 0.52
+ },
+ "action_accuracy_val": {
+  "action_acc_clean": 0.9071504264015744,
+  "action_acc_flip05": 0.6086188625927235,
+  "action_acc_flip05+votemap": 0.8335772316697785
+ },
+ "validation": {
+  "file": "C:\\Users\\kai99\\Desktop\\New folder (23)\\SONAPSE-PICO2\\models\\pico2_hybrid_B_belief_h64_int4.pico2",
+  "python_reader": "ok",
+  "c_loader": "ok",
+  "c_parity": {
+   "steps": 1074,
+   "max_abs_logit_diff": 1.9073486328125e-06,
+   "action_agreement": 1.0,
+   "tolerance": 0.0001,
+   "pass": true
+  },
+  "c_parity_votemap": {
+   "steps": 1074,
+   "max_abs_logit_diff": 1.9073486328125e-06,
+   "action_agreement": 1.0,
+   "tolerance": 0.0001,
+   "filter_mismatch_values": 0,
+   "pass": true
+  },
+  "wasm_parity": {
+   "steps": 1074,
+   "native_vs_wasm_bitwise_equal": true,
+   "max_abs_diff_native_wasm": 0.0,
+   "wasm_vs_python_max_abs_logit_diff": 1.9073486328125e-06,
+   "wasm_vs_python_action_agreement": 1.0
+  },
+  "valid": true
+ },
+ "test_split": "not evaluated (locked until confirmatory protocol)"
+}

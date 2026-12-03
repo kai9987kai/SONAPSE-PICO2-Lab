@@ -46,6 +46,9 @@
     try {
       const R = await ensureModel(id);
       cur = id;
+      const me = manifest.models.find((x) => x.id === id);
+      if (me && me.hybrid && $("agent").value === "net") $("agent").value = "hybrid";
+      for (const k of Object.keys(sizes)) if (k.startsWith("model: ")) delete sizes[k];
       sizes["model: " + R.label] = R.bytes;
       sizes["WASM linear memory (reserved)"] = R.rt.linearMemoryBytes();
       sizes["recurrent state (persistent)"] = R.info.persistentStateBytes;
