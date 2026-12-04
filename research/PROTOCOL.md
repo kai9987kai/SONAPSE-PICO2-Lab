@@ -56,3 +56,18 @@ Record every deviation here with date and reason.
   seed 0 after 1,500 steps — no arm could learn the task, so it could not discriminate either. Archived as
   `evidence/p2_014_v2_nocurriculum_chance.json`. v3 adds a delay curriculum and 2,500 steps, applied identically to
   every cell. Task difficulty was calibrated on the GRU/LSTM baselines only; no experimental cell was inspected.
+
+## Confirmatory lock (written 2026-12-04, before any PICO2 model was evaluated on the test split)
+* **Scope.** The test evaluates the *specific frozen finalist files* in `models/registry.json` (neural = pilot_C_noise_h64_s0,
+  hybrid = pilot_B_belief_h64_s0, selected by the pre-registered rule on seed 0) against the frozen PICO1 package. Inference is
+  episode-level for those trained models. It does **not** test the training recipes: seed-level recipe confirmation (≥10 paired
+  seeds, from pilot sd_d) is *not* part of this stage and is not claimed.
+* **Test set.** n_test = 2000 test-split layouts (seeds 2,000,000 … 2,001,999), identical layouts and noise streams for all agents.
+* **Conditions.** clean and flip 5% (PICO1 `noise=0.05` definition). One evaluation, no re-runs, no tuning after viewing.
+* **Pre-specified contrasts (Holm over the three):**
+  1. neural finalist vs PICO1 at flip 5% — success if Δ > 0 with Holm p < 0.05;
+  2. neural finalist vs PICO1 clean — non-inferiority: supported only if the lower 95% bound of Δ (Wilson-based, paired) is > −3 pp;
+     otherwise reported as *not shown non-inferior*;
+  3. hybrid finalist vs neural finalist at flip 5% — two-sided.
+* **Reporting.** All outcomes, including failures to meet these criteria, are reported in `evidence/confirmatory_test.json`
+  and NEGATIVE_RESULTS.md. The test split is then considered spent for these finalists.
