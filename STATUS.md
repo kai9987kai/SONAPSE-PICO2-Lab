@@ -18,9 +18,10 @@
 
 ## Not done / pending
 * Completed after first push: C_noise h128 (77.4 / 43.2 / 58.8 clean/5%/5%+VoteMap, 40,284 B) and seeds 1-2 for A, B, C (see SEED_REPLICATION.md).
+* DONE 2026-12-04: confirmatory test (n=2000) of frozen finalists - see NEGATIVE_RESULTS N8 (robustness win at 5% flip; clean non-inferiority FAILED, -8.7 pp).
 * Not run: P2-007 (F/G arms), P2-009, 011, 012, 017, 018, 022, 023, 024, 025; confirmatory test-split evaluation of PICO2 models.
 * Full SCIENTIFIC/PERFORMANCE/ABLATION/REPRODUCIBILITY reports not written; use reports/generated/*.md and research/*.md.
-* Every PICO2 number is a single-seed validation pilot. No PICO2 model has touched the test split.
+* Every PICO2 number is a single-seed validation pilot. Test split now spent for the two frozen finalists only (N8).
 
 ## Resources
 Snapdragon X Plus laptop, 4 worker processes, ~16 GB disk free at start; total experiments dir < 10 MB.

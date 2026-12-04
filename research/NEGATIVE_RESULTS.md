@@ -64,6 +64,23 @@ Source: `reports/generated/SEED_REPLICATION.md` (mean ± sd over training seeds,
 * Seed sd of the selection metric is ~2.3 pp, so a +2 pp continuation threshold is below what 3 seeds can resolve
   (needs ~10+ paired seeds for a 3 pp effect with sd_d ≈ 5 pp).
 
+## N8 — Confirmatory test split (n = 2,000, frozen finalists, evaluated once; `evidence/confirmatory_test.json`)
+| agent | clean | flip 5% |
+|---|---:|---:|
+| PICO1 package (GRU-256 INT4, 126.5 KB) | 80.7% [78.9, 82.4] | 10.8% [9.5, 12.2] |
+| PICO2 neural finalist (GRU-64 INT4, 14.3 KB) | 72.1% [70.0, 74.0] | 35.1% [33.0, 37.2] |
+| PICO2 hybrid finalist (+ VoteMap) | 73.2% [71.2, 75.0] | 62.1% [60.0, 64.2] |
+
+Pre-specified contrasts (Holm over three):
+1. neural vs PICO1 at 5% flip: **+24.3 pp**, Holm p = 3e-88 → **supported** (for this trained model).
+2. neural vs PICO1 clean: **−8.7 pp** (95% CI [−10.7, −6.6]); non-inferiority margin −3 pp → **NOT met**. The PICO2 neural finalist is
+   clearly worse than PICO1 on clean layouts, with a 9x smaller model.
+3. hybrid vs neural at 5% flip: **+27.1 pp**, Holm p = 1e-80 → supported (the gain comes from the explicit VoteMap filter, not a
+   better learned representation; the hybrid also loses 7.4 pp clean vs PICO1).
+Scope: two specific trained models vs the PICO1 package, one training seed each. This does not confirm the training recipe, which still
+needs ≥10 paired seeds. The pilot validation figures (74.4% clean for C seed 0) were optimistic relative to test (72.1%); the 3-seed mean
+(72.4%) predicted it better. No overall PICO2 > PICO1 claim is supported: the trade is robustness at 5% noise for clean accuracy.
+
 ## Not run (no result, not a negative)
 F_uniform, G_fixed (noise curriculum vs uniform/fixed, H3), single-head arms H–L, P2-009 distillation,
 P2-011 pruning, P2-012 low-rank, P2-017/018 continual learning, P2-022/023 full OOD and structured-failure

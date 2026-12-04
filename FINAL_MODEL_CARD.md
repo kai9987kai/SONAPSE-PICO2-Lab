@@ -17,8 +17,18 @@ Seed replication (3 training seeds, validation): noise-curriculum recipe 72.4% c
 plain recipe). The hybrid finalist's belief heads did **not** show a replicated advantage (A_base+VoteMap 65.7% vs B 64.3% at 5% flip);
 B was selected by the pre-registered seed-0 rule. Larger GRU-128 (40,284 B, seed 0): 77.4% / 43.2% / 58.8%.
 
+## Locked test-split result (n=2,000, evaluated once, protocol locked before running)
+| | clean | 5% flip |
+|---|---:|---:|
+| PICO1 GRU-256 INT4 (126.5 KB) | 80.7% | 10.8% |
+| PICO2 neural (14.3 KB) | 72.1% | 35.1% |
+| PICO2 hybrid + VoteMap | 73.2% | 62.1% |
+
+Robustness at 5% noise improved significantly (+24.3 pp neural, Holm p<1e-80); clean non-inferiority vs PICO1 (margin 3 pp) **failed** (-8.7 pp).
+Two specific models, one training seed each; the recipe itself is not confirmed.
+
 ## Limitations (read this)
-* Validation split, finalist files are **single-seed** models (seeds 1-2 of the recipes were run for comparison only), n=500 episodes per cell (Wilson half-width ~4 pp). No PICO2 model has been evaluated on the locked test split.
+* Pilot numbers above are validation; finalist files are **single-seed** models (seeds 1-2 of the recipes were run for comparison only), n=500 episodes per cell (Wilson half-width ~4 pp). 
 * The hybrid number depends on the 292-byte VoteMap filter (assumes a static world); neural and hybrid are different systems.
 * One synthetic task. Not evidence of general intelligence or anything beyond this benchmark.
 * Neural robustness at 10% flip noise is still poor (~17% success).
