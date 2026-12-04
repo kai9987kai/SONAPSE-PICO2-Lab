@@ -50,6 +50,20 @@ M (same recipe as D, no QAT, FP32 deploy) 66.2% / 34.8% vs D INT4-QAT 67.6% / 37
 6.0 pp clean vs its FP32 self (60.2%); QAT INT4 beats PTQ INT4 by +7.4 pp clean (Holm p = 0.045) and +4.6 pp at
 5% (n.s.). H5 is supported on one seed for clean; the flip-5% part is inconclusive.
 
+## N7 — Seed replication overturns two single-seed readings (A, B, C at GRU-64, seeds 0-2)
+Source: `reports/generated/SEED_REPLICATION.md` (mean ± sd over training seeds, 95% t-intervals, n=3).
+* Noise curriculum **replicates**: 5% flip C−A = +20.6 pp [+12.8, +28.4]; selection metric +8.4 pp [−2.9, +19.8]
+  (clean cost −3.7 pp [−19.0, +11.5], not distinguishable from 0).
+* Belief heads **do not replicate** as a gain: B−A selection +1.0 pp [−9.6, +11.6] (per-seed +5.6, +0.1, −2.8);
+  5% flip +5.5 pp [−2.8, +13.7]. The seed-0 value (+8.6 pp 5% flip, "Holm p = 5e-5") was seed noise at the recipe level;
+  that p-value compared two trained models and was never evidence about the recipe. N2's A→B statement is superseded.
+  B−C selection −7.5 pp [−14.4, −0.6].
+* Hybrid: seed-mean 5% flip + VoteMap is A 65.7%, B 64.3%, C 59.3% (overlapping intervals). "Best hybrid comes from
+  belief heads" (N3, finalist choice) was a seed-0 artefact; the pre-registered rule (seed 0) still packaged B_belief,
+  and that choice is kept as pre-registered and flagged here.
+* Seed sd of the selection metric is ~2.3 pp, so a +2 pp continuation threshold is below what 3 seeds can resolve
+  (needs ~10+ paired seeds for a 3 pp effect with sd_d ≈ 5 pp).
+
 ## Not run (no result, not a negative)
 F_uniform, G_fixed (noise curriculum vs uniform/fixed, H3), single-head arms H–L, P2-009 distillation,
 P2-011 pruning, P2-012 low-rank, P2-017/018 continual learning, P2-022/023 full OOD and structured-failure

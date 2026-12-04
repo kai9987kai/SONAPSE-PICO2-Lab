@@ -27,3 +27,7 @@
   [C_noise] ep 27/32 {'action': 0.55521} n=13500 557s
   [C_noise] ep 28/32 {'action': 0.55669} n=13500 582s
   [C_noise] ep 29/32 {'action': 0.55184} n=13500 608s
+  [C_noise] ep 30/32 {'action': 0.54976} n=13500 630s
+  [C_noise] ep 31/32 {'action': 0.54473} n=13500 652s
+  [C_noise] ep 32/32 {'action': 0.54237} n=13500 669s
+C_noise h128 s0: clean 0.774 flip05 0.432 flip05+vm 0.588 acc 0.916/0.770 train 669.4s

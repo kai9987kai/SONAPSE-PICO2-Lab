@@ -14,8 +14,10 @@
 * Consistency loss and belief-heads-with-noise: negative. SSM memory cell: negative. Connectome/multi-timescale: tie at ceiling (H7 untested).
 * Selected by the pre-registered rule: neural = C_noise (54.4%), hybrid = B_belief (69.1%). 14,300 B INT4 files, ~14 us/step native.
 
+## Seed replication (3 seeds, GRU-64): noise training replicates (+20.6 pp at 5% flip); belief-head gain and 'B is best hybrid' do NOT replicate (see NEGATIVE_RESULTS N7).
+
 ## Not done / pending
-* Running when this was committed: C_noise h128, extra seeds (C, A, B seeds 1-2) -> results are NOT in this commit.
+* Completed after first push: C_noise h128 (77.4 / 43.2 / 58.8 clean/5%/5%+VoteMap, 40,284 B) and seeds 1-2 for A, B, C (see SEED_REPLICATION.md).
 * Not run: P2-007 (F/G arms), P2-009, 011, 012, 017, 018, 022, 023, 024, 025; confirmatory test-split evaluation of PICO2 models.
 * Full SCIENTIFIC/PERFORMANCE/ABLATION/REPRODUCIBILITY reports not written; use reports/generated/*.md and research/*.md.
 * Every PICO2 number is a single-seed validation pilot. No PICO2 model has touched the test split.

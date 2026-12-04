@@ -13,8 +13,12 @@ Tiny GRU-64 policies (INT4 per-row quantised, 14,300 bytes each) for a 13x13 res
 | pico2_hybrid_B_belief_h64_int4.pico2 | hybrid finalist (belief heads; use with VoteMap filter) | 74.2% / 18.8% / 64.0% |
 | *_diag.pico2 | same + diagnostic belief heads (visualisation only) | - |
 
+Seed replication (3 training seeds, validation): noise-curriculum recipe 72.4% clean / 32.1% at 5% flip (vs 76.1% / 11.5% for the
+plain recipe). The hybrid finalist's belief heads did **not** show a replicated advantage (A_base+VoteMap 65.7% vs B 64.3% at 5% flip);
+B was selected by the pre-registered seed-0 rule. Larger GRU-128 (40,284 B, seed 0): 77.4% / 43.2% / 58.8%.
+
 ## Limitations (read this)
-* Validation split, **one training seed**, n=500 episodes per cell (Wilson half-width ~4 pp). No PICO2 model has been evaluated on the locked test split.
+* Validation split, finalist files are **single-seed** models (seeds 1-2 of the recipes were run for comparison only), n=500 episodes per cell (Wilson half-width ~4 pp). No PICO2 model has been evaluated on the locked test split.
 * The hybrid number depends on the 292-byte VoteMap filter (assumes a static world); neural and hybrid are different systems.
 * One synthetic task. Not evidence of general intelligence or anything beyond this benchmark.
 * Neural robustness at 10% flip noise is still poor (~17% success).
